@@ -170,7 +170,10 @@
 > readers and hooks that are neutral without `--harness`) and **5.58** (PR
 > #11: morale starts at 50 as in the original's `Player.Initialize` — our
 > `sub_490190`, `mov [esi+40h], 32h` — so the Agridome makes 40 instead of
-> 36 from the start).
+> 36 from the start) and **5.59** (PR #12: every new mining beacon makes the
+> original constructor's three random draws — our `sub_405240` pushes −1, −1,
+> −1 and calls `sub_405540` — so the RNG at mission start matches the
+> original and the beacons land in the same places).
 > The recent
 > changes are summarised in
 > [README.EN.md](README.EN.md).

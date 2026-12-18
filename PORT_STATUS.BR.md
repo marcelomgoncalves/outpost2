@@ -3986,6 +3986,26 @@ O colaborador conferiu com o OP2TestHarness nos cinco jogos de colônia, 20.000
 tiques cada: a moral, o nível, a comida estocada e a produção do Agridome
 batem com o original em todos os tiques conferidos.
 
+## 5.59. Os sorteios do início da missão: o beacon novo sorteia (PR #12, do colaborador) (2026-12-18)
+
+O **construtor** do beacon de mineração no original já sorteia. O nosso
+`sub_405240` (vtable `off_4CF218`), conferido no asm, empilha **−1, −1, −1** e
+chama o `sub_405540`, o `vt[41]` do beacon. São três sorteios do gerador do
+jogo: minério raro (< 30%), rendimento e variante. Depois o
+`TethysGame::CreateBeacon` da missão chama o `sub_405540` de novo com os
+argumentos dela, sorteando outra vez os que vierem −1.
+
+O porte só fazia a segunda chamada e ficava **3 sorteios atrás a cada
+beacon**. Tudo o que a missão sorteava depois saía diferente: onde caem os
+outros beacons e as unidades, e os desastres. Agora o `createUnit` faz o que o
+construtor faz para o tipo 0x51: `beaconInit(r, −1, −1, −1)`. O jogo salvo não
+muda, porque restaura o estado do gerador direto.
+
+O colaborador conferiu com o OP2TestHarness (o registro de cada sorteio do
+original) nos cinco jogos de colônia: o estado do gerador no tique 1 ficou
+igual ao do original em todos (antes, 93–158 sorteios no original contra 36–94
+no porte), e os beacons caem nos mesmos lugares.
+
 ## 6. Build e execução
 
 **Toolchain:** CMake >= 3.15 + MSVC, C++17, SDL2 2.30.9 (em `third_party/`).
